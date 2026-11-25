@@ -1,0 +1,2 @@
+MARITEXKIDS — prototype PWA
+Décompresser le ZIP. Publier les fichiers sur un hébergement statique HTTPS (par exemple GitHub Pages). Ouvrir index.html via son adresse HTTPS dans Chrome Android ou Edge Windows, puis utiliser Installer l’application si proposé. Charger une première fois en ligne avant de tester hors connexion. Exporter les anciennes données JSON et les importer dans la nouvelle adresse. Les données restent locales au navigateur : pas de synchronisation, authentification sécurisée ni IndexedDB dans cette version. Ne pas utiliser comme unique sauvegarde.
