@@ -1,4 +1,4 @@
-<!doctype html>
+<!doctype html>6
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,12 +19,32 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;
 @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow:auto}nav{display:flex;min-width:max-content}nav button{padding:9px 12px}main{padding:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){form{grid-template-columns:1fr}.cards{gap:8px}.card{padding:12px}.kpi{font-size:19px}header{padding:14px}}
 @media print{body *{visibility:hidden}#billPrint,#billPrint *{visibility:visible}#billPrint{position:absolute;left:0;top:0;width:100%;padding:20px;color:black;background:white}}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"></head>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><style id="mk-recovery-style">
+#mkRecovery{position:fixed;inset:0;z-index:999999;background:#edf4f0;overflow-y:auto;padding:24px 12px;display:none;color:#18332f}
+#mkRecovery.mk-visible{display:block}
+#mkRecovery .mk-box{max-width:550px;margin:24px auto;padding:24px;background:#fff;border:1px solid #cfdbd4;border-radius:16px;box-shadow:0 8px 30px #123b2b1b}
+#mkRecovery h2{margin:0 0 6px}#mkRecovery p{line-height:1.5}#mkRecovery form{display:block}#mkRecovery label{display:block;margin:13px 0 5px}#mkRecovery input{display:block;width:100%;margin-top:6px}
+#mkRecovery button{margin-top:18px;width:100%}#mkRecovery .mk-hint{font-size:13px;color:#52685c}#mkRecovery .mk-status{padding:12px;border-radius:8px;background:#fff2df;margin:14px 0}#mkRecovery .mk-status.ok{background:#e4f4e9}
+@media print{#mkRecovery{display:none!important}}
+</style></head>
 <body>
+<div id="mkRecovery" role="main" aria-label="Récupération du mot de passe MARITEXKIDS">
+<div class="mk-box"><h2>🔐 MARITEXKIDS</h2><p><strong>Réinitialiser le mot de passe</strong></p>
+<p class="mk-hint">Cette page s'ouvre depuis le lien de récupération Supabase. Aucun mot de passe n'est envoyé à GitHub ni enregistré dans MARITEXKIDS.</p>
+<div id="mkRecoveryStatus" class="mk-status" role="status" aria-live="polite">Vérification du lien de récupération…</div>
+<form id="mkRecoveryForm" autocomplete="off">
+<label for="mkRUrl">Project URL Supabase<input id="mkRUrl" type="url" placeholder="https://votre-projet.supabase.co" required autocapitalize="off" spellcheck="false"></label>
+<label for="mkRKey">Publishable key (clé publique uniquement)<input id="mkRKey" type="text" placeholder="sb_publishable_…" required autocapitalize="off" spellcheck="false"></label>
+<label for="mkRPassword">Nouveau mot de passe (12 caractères minimum)<input id="mkRPassword" type="password" minlength="12" required autocomplete="new-password"></label>
+<label for="mkRConfirm">Confirmer le nouveau mot de passe<input id="mkRConfirm" type="password" minlength="12" required autocomplete="new-password"></label>
+<button id="mkRecoverySubmit" type="submit">Enregistrer le nouveau mot de passe</button>
+</form>
+<p class="mk-hint">Ne saisissez jamais une clé <code>sb_secret_</code> ni <code>service_role</code>. Si le lien a expiré, demandez un nouveau message depuis Supabase après la publication de cette version.</p>
+</div></div>
 <header><div><h1>🧸 MARITEXKIDS</h1><small>Logiciel de gestion commerciale · FCFA</small></div><span class="pill">Version de démarrage · hors connexion</span></header>
 <div class="layout"><aside><nav id="nav">
 <button class="active" data-page="dashboard">▦ Tableau de bord</button><button data-page="articles">□ Articles & stocks</button><button data-page="sales">＋ Ventes</button><button data-page="purchases">↓ Achats</button><button data-page="expenses">− Dépenses</button><button data-page="suppliers">♧ Fournisseurs</button><button data-page="customers">♡ Clients</button><button data-page="debts">⇄ Dettes</button><button data-page="treasury">▣ Trésorerie & Mobile Money</button><button data-page="accounting">▤ Comptabilité</button><button data-page="financial">▥ États financiers</button><button data-page="control">▧ Contrôle de gestion</button><button data-page="backup">⚙ Sauvegarde</button>
-<button data-page="billing">▤ Facturation</button></nav></aside><main><div class="notice">Automatisation : nouvelles opérations uniquement, sans TVA. Les dettes saisies isolément sont des suivis de soldes existants, à rapprocher du journal. Ne ressaisissez pas les mouvements générés automatiquement. Les mouvements indépendants de trésorerie utilisent le compte d’attente 471 à régulariser. Inventaire intermittent : variation de stock à comptabiliser à la clôture.</div>
+<button data-page="billing">▤ Facturation</button><button data-page="cloud">☁ Supabase (test)</button></nav></aside><main><div class="notice">Automatisation : nouvelles opérations uniquement, sans TVA. Les dettes saisies isolément sont des suivis de soldes existants, à rapprocher du journal. Ne ressaisissez pas les mouvements générés automatiquement. Les mouvements indépendants de trésorerie utilisent le compte d’attente 471 à régulariser. Inventaire intermittent : variation de stock à comptabiliser à la clôture.</div>
 <section id="dashboard" class="page"><div class="topline"><div><h2>Tableau de bord</h2><div class="muted">Vue synthétique des opérations enregistrées sur cet appareil.</div></div><span id="today" class="muted"></span></div>
 <div class="cards"><div class="card"><div class="muted">Chiffre d'affaires</div><div class="kpi" id="kSales">0</div><div class="muted">Ventes enregistrées</div></div><div class="card"><div class="muted">Marge brute estimée</div><div class="kpi" id="kMargin">0</div><div class="muted">CA moins coût des articles vendus</div></div><div class="card"><div class="muted">Dépenses</div><div class="kpi" id="kExpenses">0</div><div class="muted">Charges saisies</div></div><div class="card"><div class="muted">Valeur du stock</div><div class="kpi" id="kStock">0</div><div class="muted">Au coût d'achat indicatif</div></div></div>
 <div class="panel"><h3>Résultat estimatif</h3><div class="kpi" id="kResult">0 FCFA</div><div class="muted">Marge brute moins dépenses enregistrées. Ce n'est pas un résultat comptable définitif.</div></div>
@@ -65,7 +85,34 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;
 <div class="notice">Attention : ce module est un journal manuel simplifié à deux comptes par écriture. Il ne constitue pas encore une comptabilité automatisée complète ni des états financiers certifiés. Faites valider le paramétrage SYSCOHADA, les taxes et les à-nouveaux par votre comptable.</div></section>
 
 <section id="financial" class="page hidden"><h2>États financiers simplifiés</h2><p class="muted">Calculs issus exclusivement du journal comptable manuel. États internes non certifiés.</p><label>Exercice (année)<input id="finYear" type="number" min="1900" max="2200"></label><div class="panel" id="finResult"></div><div class="panel" id="finBalance"></div><div class="panel" id="finCash"></div><div class="notice">Bilan cumulatif sous réserve des à-nouveaux, clôtures et écritures d'inventaire. Le tableau de trésorerie présente les mouvements nets des comptes 52 et 57, sans ventilation réglementaire. Les ventes et achats commerciaux ne sont pas automatiquement comptabilisés.</div></section><section id="control" class="page hidden"><h2>Contrôle de gestion</h2><div class="muted">Pilotage mensuel commercial — estimations hors écritures de clôture.</div><div class="panel"><h3>Budget et hypothèses mensuelles</h3><form id="controlForm"><label>Mois<input type="month" name="month" required></label><label>Objectif CA (FCFA)<input type="number" name="target" min="0" required></label><label>Budget charges fixes<input type="number" name="fixed" min="0" required></label><label>Marge sur coût d'achat (%)<input type="number" name="markup" min="0" step="0.01" required></label><label>Autres charges variables (% du CA)<input type="number" name="variable" min="0" max="100" step="0.01" required></label><label>Jours de vente<input type="number" name="days" min="1" max="31" required></label><div class="wide"><button>Enregistrer le budget</button></div></form></div><div class="cards" id="controlCards"></div><div class="panel"><h3>Budget et réalisations</h3><div class="tablewrap"><table><thead><tr><th>Indicateur</th><th>Budget</th><th>Réalisé</th><th>Écart (réel - budget)</th></tr></thead><tbody id="controlBudget"></tbody></table></div><p class="muted">Les dépenses réalisées incluent toutes les dépenses saisies, pas uniquement les charges fixes.</p></div><div class="panel"><h3>Marges et stocks par article</h3><div class="tablewrap"><table><thead><tr><th>Article</th><th>CA du mois</th><th>Marge brute</th><th>Quantité vendue</th><th>Stock actuel</th><th>Valeur actuelle</th><th>Dernière réception connue</th></tr></thead><tbody id="controlStock"></tbody></table></div><p class="muted">La dernière réception ne mesure pas l'âge réel des unités restantes. Rotation historique non calculable sans inventaires datés.</p></div><div class="panel"><h3>Plan de redressement</h3><form id="actionForm"><label>Action<input name="action" required></label><label>Responsable<input name="owner"></label><label>Échéance<input name="due" type="date" required></label><div class="wide"><button>Ajouter une action</button></div></form><div id="controlActions"></div></div></section><section id="backup" class="page hidden"><h2>Sauvegarde & transfert</h2><div class="panel"><h3>Protéger vos données</h3><p class="muted">Les données de cette version sont conservées dans le navigateur de l'appareil. Exportez régulièrement une sauvegarde et importez-la sur l'autre appareil pour transférer vos données.</p><div class="actions"><button id="exportBtn">Exporter la sauvegarde JSON</button><label class="btn secondary" style="display:inline-flex;align-items:center">Importer une sauvegarde<input id="importFile" type="file" accept=".json,application/json" style="display:none"></label></div><div class="notice">Important : cette première version ne synchronise pas encore automatiquement les appareils. Ne partagez pas le fichier de sauvegarde publiquement. La synchronisation cloud sécurisée sera une étape distincte.</div><p class="muted" id="backupStatus"></p></div><div class="panel"><h3>Gestion des données</h3><button class="danger" id="clearBtn">Effacer toutes les données de cet appareil</button><p class="muted">Cette action est irréversible si vous n'avez pas exporté de sauvegarde.</p></div></section>
-<section id="billing" class="page hidden"><h2>Facturation professionnelle</h2><div class="notice">Documents commerciaux uniquement : aucune nouvelle écriture ni sortie de stock. Les factures reprennent une vente existante ; les reçus doivent correspondre à un paiement réel. TVA non gérée.</div><div class="panel"><h3>Coordonnées de la boutique</h3><form id="billSettings"><label>Adresse<input name="address"></label><label>Téléphone<input name="phone"></label><label>IFU / RCCM<input name="legal"></label><button>Enregistrer</button></form></div><div class="panel"><h3>Nouveau document</h3><form id="billForm"><label>Type<select name="kind"><option>Facture</option><option>Pro forma</option><option>Reçu</option></select></label><label>Vente enregistrée (obligatoire pour facture)<select name="sale" id="billSales"></select></label><label>Date<input type="date" name="date" required></label><label>Client<input name="client" required></label><label>Référence du paiement / vente<input name="ref"></label><label>Désignation<input name="item"></label><label>Quantité<input name="qty" type="number" min="1" value="1" required></label><label>Prix unitaire / montant reçu<input name="price" type="number" min="0" value="0" required></label><label>Remise<input name="discount" type="number" min="0" value="0" required></label><label>Montant déjà payé (facture)<input name="paid" type="number" min="0" value="0" required></label><button>Créer le document</button></form></div><div class="panel"><h3>Historique</h3><div id="billList"></div></div><div class="panel" id="billPreview" hidden></div></section></main></div>
+<section id="billing" class="page hidden"><h2>Facturation professionnelle</h2><div class="notice">Documents commerciaux uniquement : aucune nouvelle écriture ni sortie de stock. Les factures reprennent une vente existante ; les reçus doivent correspondre à un paiement réel. TVA non gérée.</div><div class="panel"><h3>Coordonnées de la boutique</h3><form id="billSettings"><label>Adresse<input name="address"></label><label>Téléphone<input name="phone"></label><label>IFU / RCCM<input name="legal"></label><button>Enregistrer</button></form></div><div class="panel"><h3>Nouveau document</h3><form id="billForm"><label>Type<select name="kind"><option>Facture</option><option>Pro forma</option><option>Reçu</option></select></label><label>Vente enregistrée (obligatoire pour facture)<select name="sale" id="billSales"></select></label><label>Date<input type="date" name="date" required></label><label>Client<input name="client" required></label><label>Référence du paiement / vente<input name="ref"></label><label>Désignation<input name="item"></label><label>Quantité<input name="qty" type="number" min="1" value="1" required></label><label>Prix unitaire / montant reçu<input name="price" type="number" min="0" value="0" required></label><label>Remise<input name="discount" type="number" min="0" value="0" required></label><label>Montant déjà payé (facture)<input name="paid" type="number" min="0" value="0" required></label><button>Créer le document</button></form></div><div class="panel"><h3>Historique</h3><div id="billList"></div></div><div class="panel" id="billPreview" hidden></div></section>
+<section id="cloud" class="page hidden">
+ <div class="topline"><div><h2>☁ Supabase — connexion de test</h2><div class="muted">Authentification et lecture à distance, sans synchronisation automatique.</div></div><span class="pill">Mode test · lecture seule</span></div>
+ <div class="notice"><strong>Vos données locales restent inchangées.</strong> Ce module ne modifie ni les articles locaux, ni les ventes, achats, factures ou écritures. Il ne téléverse aucune sauvegarde. N'utilisez jamais une clé <code>secret</code> ou <code>service_role</code> ici.</div>
+ <div class="panel"><h3>1. Paramètres publics du projet</h3>
+  <form id="cloudConfigForm">
+   <label class="wide">Project URL (format https://xxxx.supabase.co)<input name="url" type="url" autocomplete="url" placeholder="https://votre-projet.supabase.co" required></label>
+   <label class="wide">Publishable key (commence par sb_publishable_)<input name="key" type="text" autocomplete="off" spellcheck="false" placeholder="sb_publishable_..." required></label>
+   <div class="wide actions"><button type="submit">Conserver les paramètres sur cet appareil</button><button type="button" id="cloudConfigClear" class="secondary">Effacer les paramètres</button></div>
+  </form>
+  <p class="muted">L'URL et la clé publique sont enregistrées uniquement dans ce navigateur. Elles ne sont pas incorporées au fichier GitHub et ne figurent pas dans l'export JSON de la boutique.</p>
+ </div>
+ <div class="panel"><h3>2. Connexion de l'administrateur</h3>
+  <form id="cloudLoginForm">
+   <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+   <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+   <div class="wide actions"><button type="submit">Se connecter à Supabase</button><button type="button" id="cloudLogout" class="secondary">Se déconnecter</button></div>
+  </form>
+  <p class="muted">Votre mot de passe et les jetons de session ne sont pas enregistrés dans le stockage du navigateur. Après un rechargement, vous devrez vous reconnecter.</p>
+ </div>
+ <div class="panel"><h3>3. Lecture des articles dans Supabase</h3>
+  <div class="actions"><button id="cloudRead" type="button">Tester la lecture des articles</button></div>
+  <p id="cloudStatus" role="status" aria-live="polite" class="notice">Non connecté. Configurez l'URL et la clé publique, puis connectez-vous.</p>
+  <div class="tablewrap"><table><thead><tr><th>Code</th><th>Désignation</th><th>Catégorie</th><th>Taille</th><th>Stock</th><th>Coût</th><th>Prix</th></tr></thead><tbody id="cloudRows"><tr><td colspan="7" class="empty">Aucune lecture effectuée.</td></tr></tbody></table></div>
+  <p class="muted">Une liste vide peut signifier qu'aucun article n'a encore été ajouté dans Supabase. Les articles enregistrés uniquement dans MARITEXKIDS sur cet appareil ne sont pas encore présents dans le cloud.</p>
+ </div>
+</section>
+</main></div>
 <script>
 const KEY='gestion_boutique_bebe_v1';
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||{articles:[],sales:[],purchases:[],expenses:[],suppliers:[],customers:[],debts:[],treasury:[],entries:[]};
@@ -171,5 +218,158 @@ document.getElementById('billSettings').onsubmit=e=>{e.preventDefault();db.billS
 document.getElementById('billForm').onsubmit=e=>{e.preventDefault();const f=e.target,kind=val(f,'kind'),idx=val(f,'sale'),sale=idx!==''?db.sales[Number(idx)]:null;let qty=+val(f,'qty'),price=+val(f,'price'),discount=+val(f,'discount'),paid=+val(f,'paid'),item=val(f,'item'),ref=val(f,'ref'),client=val(f,'client');if(kind==='Facture'){if(!sale)return alert('Choisissez une vente.');if((db.bills||[]).some(b=>b.kind==='Facture'&&b.saleIndex===Number(idx)))return alert('Facture déjà créée pour cette vente.');qty=sale.qty;price=sale.price??sale.net/sale.qty;discount=sale.discount??0;item=sale.name;ref=sale.ref;client=sale.party||client;if(sale.method&&sale.method!=='Crédit')paid=sale.net;}if(kind==='Reçu'){if(!ref)return alert('Référence du paiement obligatoire.');qty=1;discount=0;paid=price;item=item||'Paiement reçu';}if(kind==='Pro forma')paid=0;const total=kind==='Facture'?sale.net:qty*price-discount;if(!item||!Number.isFinite(total)||total<=0||paid<0||paid>total)return alert('Vérifiez les montants et la désignation.');db.billSeq=(db.billSeq||0)+1;db.bills=db.bills||[];db.bills.push({kind,number:({'Facture':'FAC','Pro forma':'PRO','Reçu':'REC'})[kind]+'-'+String(db.billSeq).padStart(6,'0'),date:val(f,'date'),client,ref,item,qty,price,discount,paid,total,saleIndex:kind==='Facture'?Number(idx):null,settings:{...db.billSettings}});save();previewBill(db.bills.length-1)};
 function previewBill(i){const b=db.bills[i],p=document.getElementById('billPreview');p.hidden=false;const content=`<h1>MARITEXKIDS</h1><p>${esc(b.settings.address||'')} ${esc(b.settings.phone||'')}<br>${esc(b.settings.legal||'')}</p><h2>${esc(b.kind+' '+b.number)}</h2><p>Date : ${esc(b.date)}<br>Client : ${esc(b.client)}<br>Référence : ${esc(b.ref)}</p><table><thead><tr><th>Article</th><th>Qté</th><th>Prix unitaire</th></tr></thead><tbody><tr><td>${esc(b.item)}</td><td>${b.qty}</td><td>${money(b.price)}</td></tr></tbody></table><p>Remise : ${money(b.discount)}</p><h3>Total : ${money(b.total)}</h3><p>Payé : ${money(b.paid)}<br>Reste : ${money(b.total-b.paid)}</p><small>TVA non gérée par ce prototype.</small>`;p.innerHTML='<div id="billPrint">'+content+'</div><div class="actions"><button onclick="window.print()">Imprimer / PDF</button><button id="billShare">Partager sur WhatsApp</button></div>';document.getElementById('billShare').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('MARITEXKIDS — '+b.kind+' '+b.number+'\nClient : '+b.client+'\n'+b.item+' × '+b.qty+'\nTotal : '+money(b.total)+'\nPayé : '+money(b.paid)+'\nReste : '+money(b.total-b.paid)),'_blank','noopener');p.scrollIntoView({behavior:'smooth'});}
 
+
+// Module indépendant : lecture Supabase seulement, sans mutation de db/localStorage métier.
+(function setupCloudTest(){
+  const storeKey='maritexkids_supabase_public_config_v1';
+  const configForm=document.getElementById('cloudConfigForm');
+  const loginForm=document.getElementById('cloudLoginForm');
+  const status=document.getElementById('cloudStatus');
+  const output=document.getElementById('cloudRows');
+  let session=null;
+  const inform=(message,error=false)=>{status.textContent=message;status.style.background=error?'#fdebea':'#e8f3ee';};
+  const safeURL=(raw)=>{
+    const value=String(raw||'').trim().replace(/\/$/,'');
+    const u=new URL(value);
+    if(u.protocol!=='https:' || !/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname) || u.username || u.password || u.port || u.pathname!=='/' || u.search || u.hash)
+      throw new Error('Saisissez uniquement l’URL HTTPS officielle du projet Supabase (https://...supabase.co).');
+    return u.origin;
+  };
+  const getConfig=()=>{
+    const url=safeURL(configForm.elements.url.value);
+    const key=configForm.elements.key.value.trim();
+    if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)) throw new Error('Utilisez uniquement une clé sb_publishable_, jamais une clé secrète.');
+    return {url,key};
+  };
+  try{
+    const cfg=JSON.parse(localStorage.getItem(storeKey)||'null');
+    if(cfg){configForm.elements.url.value=cfg.url||'';configForm.elements.key.value=cfg.key||'';}
+  }catch(_e){}
+  configForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    try{
+      const cfg=getConfig();
+      localStorage.setItem(storeKey,JSON.stringify(cfg));
+      session=null;output.innerHTML='<tr><td colspan="7" class="empty">Reconnectez-vous avant de lire les données.</td></tr>';
+      inform('Paramètres publics enregistrés sur cet appareil. Connectez-vous maintenant.');
+    }catch(err){inform(err.message,true);}
+  });
+  document.getElementById('cloudConfigClear').addEventListener('click',()=>{
+    localStorage.removeItem(storeKey);configForm.reset();session=null;loginForm.reset();
+    output.innerHTML='<tr><td colspan="7" class="empty">Aucune lecture effectuée.</td></tr>';
+    inform('Configuration effacée.');
+  });
+  async function request(url,init){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch(url,{...init,signal:controller.signal,cache:'no-store'});
+      let payload;try{payload=await response.json();}catch(_){payload=null;}
+      if(!response.ok){
+        const raw=payload?.msg||payload?.message||payload?.error_description||payload?.error||('HTTP '+response.status);
+        throw new Error('Supabase : '+String(raw).slice(0,180));
+      }
+      return payload;
+    }finally{clearTimeout(timeout);}
+  }
+  loginForm.addEventListener('submit',async e=>{
+    e.preventDefault();session=null;
+    try{
+      const cfg=getConfig();
+      inform('Connexion en cours…');
+      const email=loginForm.elements.email.value.trim();
+      const password=loginForm.elements.password.value;
+      const data=await request(cfg.url+'/auth/v1/token?grant_type=password',{
+        method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.key},
+        body:JSON.stringify({email,password})
+      });
+      if(!data?.access_token)throw new Error('Aucun jeton de connexion reçu.');
+      session={access_token:data.access_token,expires_at:Date.now()+(Number(data.expires_in)||3600)*1000-30000};
+      loginForm.elements.password.value='';
+      inform('Authentification réussie. Cliquez sur « Tester la lecture des articles ».');
+    }catch(err){loginForm.elements.password.value='';inform(err.name==='AbortError'?'La connexion a expiré. Vérifiez votre Internet.':err.message,true);}
+  });
+  document.getElementById('cloudLogout').addEventListener('click',()=>{
+    session=null;loginForm.elements.password.value='';
+    output.innerHTML='<tr><td colspan="7" class="empty">Session terminée.</td></tr>';
+    inform('Déconnecté localement. La session en mémoire a été effacée.');
+  });
+  document.getElementById('cloudRead').addEventListener('click',async()=>{
+    try{
+      const cfg=getConfig();
+      if(!session?.access_token)throw new Error('Connectez-vous d’abord avec le compte administrateur.');
+      if(Date.now()>=session.expires_at){session=null;throw new Error('Session expirée : reconnectez-vous.');}
+      inform('Lecture des articles distants en cours…');
+      const list=await request(cfg.url+'/rest/v1/articles?select=code,name,category,size,qty,cost,price&order=created_at.desc&limit=50',{
+        method:'GET',headers:{'apikey':cfg.key,'Authorization':'Bearer '+session.access_token,'Accept':'application/json'}
+      });
+      if(!Array.isArray(list))throw new Error('Réponse inattendue de la base.');
+      output.replaceChildren();
+      if(!list.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='Lecture réussie : aucun article présent dans Supabase.';tr.append(td);output.append(tr);}
+      else for(const item of list){const tr=document.createElement('tr');for(const value of [item.code,item.name,item.category,item.size,item.qty,money(item.cost),money(item.price)]){const td=document.createElement('td');td.textContent=String(value??'');tr.append(td);}output.append(tr);}
+      inform('Lecture Supabase réussie : '+list.length+' article(s) reçu(s). Aucune donnée locale modifiée.');
+    }catch(err){inform(err.name==='AbortError'?'Lecture interrompue : délai de connexion dépassé.':err.message,true);}
+  });
+})();
+
 render();
-</script><script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("./sw.js").catch(console.error);</script></body></html>
+</script><script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("./sw.js").catch(console.error);</script><script id="mk-recovery-js">
+(function(){
+'use strict';
+const overlay=document.getElementById('mkRecovery'), form=document.getElementById('mkRecoveryForm');
+const status=document.getElementById('mkRecoveryStatus'), submit=document.getElementById('mkRecoverySubmit');
+const h=new URLSearchParams(location.hash.replace(/^#/,''));
+const q=new URLSearchParams(location.search);
+const recovery=h.get('type')==='recovery'||q.get('type')==='recovery';
+const hasError=!!(h.get('error')||q.get('error'));
+let accessToken=recovery?h.get('access_token'):null;
+let tokenHash=recovery?(h.get('token_hash')||q.get('token_hash')):null;
+if(!recovery&&!hasError)return;
+overlay.classList.add('mk-visible');
+// Effacer les jetons de l'URL sans les stocker dans le navigateur.
+try{history.replaceState(null,'',location.pathname);}catch(e){}
+const inform=(msg,ok=false)=>{status.textContent=msg;status.classList.toggle('ok',ok);};
+try{const c=JSON.parse(localStorage.getItem('maritexkids_supabase_public_config_v1')||'null');if(c){form.querySelector('#mkRUrl').value=c.url||'';form.querySelector('#mkRKey').value=c.key||'';}}catch(e){}
+if(hasError){inform('Lien invalide ou expiré : demandez un nouveau lien de réinitialisation depuis Supabase.');submit.disabled=true;return;}
+if(!accessToken&&!tokenHash){inform('Aucun jeton de récupération reconnu. Demandez un nouveau lien après avoir publié cette version.');submit.disabled=true;return;}
+inform('Lien détecté. Renseignez les paramètres publics Supabase et choisissez votre nouveau mot de passe.');
+async function request(url,options){
+ const controller=new AbortController();const t=setTimeout(()=>controller.abort(),20000);
+ try{
+  const r=await fetch(url,{...options,signal:controller.signal,cache:'no-store'});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(String(data.msg||data.message||data.error_description||data.error||('Erreur HTTP '+r.status)).slice(0,210));
+  return data;
+ }finally{clearTimeout(t)}
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const pass=form.querySelector('#mkRPassword').value, confirm=form.querySelector('#mkRConfirm').value;
+ if(pass.length<12){inform('Choisissez au moins 12 caractères.');return;}
+ if(pass!==confirm){inform('Les deux mots de passe sont différents.');return;}
+ let base,key;
+ try{
+  const u=new URL(form.querySelector('#mkRUrl').value.trim());
+  if(u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)||u.pathname!=='/'||u.port||u.search||u.hash||u.username||u.password)throw Error('URL de projet Supabase invalide.');
+  base=u.origin;
+  key=form.querySelector('#mkRKey').value.trim();
+  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))throw Error('Utilisez uniquement une clé sb_publishable_.');
+ }catch(err){inform(err.message);return;}
+ submit.disabled=true;inform('Réinitialisation en cours…');
+ try{
+  const headers={'apikey':key,'Content-Type':'application/json'};
+  if(!accessToken){
+    const data=await request(base+'/auth/v1/verify',{method:'POST',headers,body:JSON.stringify({type:'recovery',token_hash:tokenHash})});
+    accessToken=data.access_token;
+    if(!accessToken)throw Error('Le lien ne contient pas de session valide.');
+  }
+  await request(base+'/auth/v1/user',{method:'PUT',headers:{...headers,'Authorization':'Bearer '+accessToken},body:JSON.stringify({password:pass})});
+  accessToken=null;tokenHash=null;
+  form.querySelector('#mkRPassword').value='';form.querySelector('#mkRConfirm').value='';
+  form.querySelector('#mkRUrl').value='';form.querySelector('#mkRKey').value='';
+  inform('Mot de passe modifié avec succès. Fermez cette page, ouvrez MARITEXKIDS Supabase (test) et reconnectez-vous avec votre nouveau mot de passe.',true);
+  submit.disabled=true;
+ }catch(err){inform(err.name==='AbortError'?'Connexion expirée. Vérifiez Internet et réessayez.':('Échec : '+err.message));submit.disabled=false;}
+});
+})();
+</script></body></html>
