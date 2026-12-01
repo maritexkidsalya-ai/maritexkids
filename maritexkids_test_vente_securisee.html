@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARITEXKIDS | Test de vente fictive sécurisée</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#192534;background:#f4f7fb}body{margin:0}main{max-width:740px;margin:25px auto;padding:0 14px 30px}h1{font-size:1.6rem}h2{font-size:1.12rem;margin:0 0 12px}.card{background:#fff;border:1px solid #d9e1e8;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #19253408}.hint{color:#475569}.warning{background:#fff7e7;border-left:4px solid #c78100;padding:12px;border-radius:5px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}label{display:block;font-weight:600;margin:10px 0 5px}input{box-sizing:border-box;width:100%;border:1px solid #bac7d6;border-radius:7px;padding:11px;font-size:1rem}button{background:#126c53;color:white;border:0;border-radius:8px;padding:11px 14px;font-weight:650;cursor:pointer;margin:6px 5px 3px 0}button.secondary{background:#25496a}button:disabled{opacity:.45;cursor:not-allowed}#status,#details{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}#status{background:#eef4f8;border:1px solid #d7e4eb;border-radius:8px;padding:12px;min-height:35px}.big{font-size:1.5rem;font-weight:700}code{font-size:.91em;background:#f2f4f7;padding:2px 4px;border-radius:4px}.ok{color:#086b4c}.err{color:#a11d1d}
+</style>
+</head>
+<body><main>
+<h1>MARITEXKIDS — Test de vente fictive</h1>
+<p class="hint">Test indépendant : vérification de la fonction Supabase <code>test_stock_sale</code> et de la protection contre les doubles déductions.</p>
+<div class="warning"><strong>Protection du stock réel :</strong> cette page ne cible que l'article de test <code>TEST-MK-MX4NPKX9</code>. La robe réelle <code>00000</code> n'est jamais modifiée par cette interface. Ce test nécessite une connexion Internet.</div>
+<section class="card"><h2>1. Connexion administrateur</h2>
+<label for="url">Project URL Supabase (adresse publique HTTPS)</label><input id="url" type="url" placeholder="https://votre-projet.supabase.co" autocomplete="url">
+<label for="key">Publishable key (clé publique)</label><input id="key" type="text" placeholder="sb_publishable_..." autocomplete="off" spellcheck="false">
+<label for="email">E-mail administrateur</label><input id="email" type="email" autocomplete="username">
+<label for="password">Mot de passe Supabase Authentication</label><input id="password" type="password" autocomplete="current-password">
+<button id="login">Se connecter</button><button id="logout" class="secondary" disabled>Se déconnecter</button><p class="hint">Ne saisissez jamais de clé <code>service_role</code> ou <code>sb_secret_</code>. Le mot de passe n'est pas sauvegardé par cette page.</p></section>
+<section class="card"><h2>2. Vérification de l'article fictif</h2><button id="read" disabled>Lire les quantités Supabase</button>
+<p>Stock de l'article fictif : <span id="fictif" class="big">—</span></p>
+<p>Stock de la robe réelle : <span id="robe" class="big">—</span></p>
+<p class="hint">Stock attendu au début du test : article fictif 6, robe réelle 8.</p></section>
+<section class="card"><h2>3. Tester une seule vente fictive</h2>
+<p>Un identifiant d'opération est généré et mémorisé <strong>sur cet appareil</strong> pour pouvoir refaire la même demande sans la compter deux fois.</p>
+<p>Identifiant : <code id="opid">—</code></p>
+<button id="sale" disabled>Vendre 1 unité fictive (une seule fois)</button>
+<button id="repeat" class="secondary" disabled>Répéter la même opération</button>
+<p class="hint">Le premier appel doit retourner <code>SUCCESS</code> et réduire le stock de 6 à 5. Le deuxième appel avec le même identifiant doit retourner <code>ALREADY_APPLIED</code> et laisser le stock à 5.</p></section>
+<section class="card"><h2>4. Résultat du test</h2><div id="status" aria-live="polite">Connectez-vous pour commencer.</div><p id="details" class="hint"></p></section>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.2/+esm';
+const $=id=>document.getElementById(id);
+const ARTICLE_CODE='TEST-MK-MX4NPKX9';
+const ROBE_CODE='00000';
+const STORAGE_KEY='maritexkids_test_stock_sale_operation_v1';
+let client=null, busy=false, loggedIn=false;
+const op=()=>{let v=localStorage.getItem(STORAGE_KEY);if(!v){v=crypto.randomUUID();localStorage.setItem(STORAGE_KEY,v)}return v};
+function status(message,kind=''){ $('status').textContent=message; $('status').className=kind; }
+function controls(){for(const id of ['read','sale','repeat'])$(id).disabled=!loggedIn||busy; $('login').disabled=busy; $('logout').disabled=!loggedIn||busy;}
+function safeErr(e){return e?.message||String(e)}
+function busyStart(){busy=true;controls()}function busyEnd(){busy=false;controls()}
+function config(){const url=$('url').value.trim(),key=$('key').value.trim();if(!/^https:\/\/[\w.-]+\.supabase\.co\/?$/.test(url))throw Error('Adresse Supabase invalide : utilisez votre Project URL HTTPS.');if(!key.startsWith('sb_publishable_')&&!key.startsWith('eyJ'))throw Error('Saisissez uniquement votre clé publique Supabase.');return{url:url.replace(/\/$/,''),key}}
+$('opid').textContent=op();
+$('login').onclick=async()=>{busyStart();try{const {url,key}=config();const email=$('email').value.trim();const password=$('password').value;if(!email||!password)throw Error('Renseignez l’e-mail et le mot de passe.');if(client){await client.auth.signOut().catch(()=>{})}client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const {data,error}=await client.auth.signInWithPassword({email,password});$('password').value='';if(error)throw error;if(!data.user)throw Error('Session utilisateur absente.');loggedIn=true;status('Connexion réussie. Cliquez sur « Lire les quantités Supabase ».','ok');}catch(e){$('password').value='';loggedIn=false;status('Connexion impossible : '+safeErr(e),'err')}finally{busyEnd()}};
+$('logout').onclick=async()=>{busyStart();try{if(client)await client.auth.signOut();loggedIn=false;client=null;$('fictif').textContent='—';$('robe').textContent='—';status('Déconnecté.');}catch(e){status('Erreur : '+safeErr(e),'err')}finally{busyEnd()}};
+async function readQty(){const {data,error}=await client.from('articles').select('code,name,qty').in('code',[ARTICLE_CODE,ROBE_CODE]);if(error)throw error;const article=(data||[]).find(a=>a.code===ARTICLE_CODE&&a.name==='TEST MARITEXKIDS (NE PAS VENDRE)');const robe=(data||[]).find(a=>a.code===ROBE_CODE);$('fictif').textContent=article?.qty??'Introuvable';$('robe').textContent=robe?.qty??'Introuvable';return{article,robe}}
+$('read').onclick=async()=>{busyStart();try{const d=await readQty();if(!d.article)throw Error('Article fictif non trouvé dans Supabase.');status('Lecture réussie. Stock fictif : '+d.article.qty+' ; Robe réelle : '+(d.robe?.qty??'non trouvée')+'.','ok')}catch(e){status('Échec de lecture : '+safeErr(e),'err')}finally{busyEnd()}};
+async function rpcCall(isRepeat){busyStart();try{if(!isRepeat){const d=await readQty();if(!d.article)throw Error('Article fictif introuvable.');if(d.article.qty!==6)throw Error('Sécurité : stock fictif attendu = 6, trouvé = '+d.article.qty+'. Aucun appel de vente envoyé. Pour rejouer une vente déjà effectuée, utilisez le bouton « Répéter la même opération ».');}
+const {data,error}=await client.rpc('test_stock_sale',{p_operation_id:op(),p_quantity:1});if(error)throw error;
+const after=await readQty();$('details').textContent='Opération : '+op()+'\nRéponse Supabase : '+data+'\nStock fictif après appel : '+(after.article?.qty??'introuvable')+'\nStock robe réelle : '+(after.robe?.qty??'introuvable');
+if(isRepeat&&data==='ALREADY_APPLIED')status('SUCCESS : l’opération a été reconnue comme déjà appliquée. Aucune nouvelle déduction.','ok');else if(!isRepeat&&typeof data==='string'&&data.startsWith('SUCCESS'))status('SUCCESS : vente fictive enregistrée. Vérifiez que le stock est maintenant 5.','ok');else status('Réponse de Supabase : '+String(data));
+}catch(e){status('Échec du test : '+safeErr(e),'err')}finally{busyEnd()}}
+$('sale').onclick=()=>rpcCall(false);
+$('repeat').onclick=()=>rpcCall(true);
+controls();
+</script>
+</main></body></html>
